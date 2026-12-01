@@ -1,7 +1,12 @@
 import hashlib
 from typing import cast
 
-from IPython.display import HTML, display  # type: ignore[import-not-found]
+try:
+    from IPython.display import HTML, display  # type: ignore[import-not-found]
+except ImportError as e:  # pragma: no cover - exercised through a subprocess in tests
+    raise ImportError(
+        "lionweb.presentation requires IPython. Install it with: pip install 'lionweb[notebook]'"
+    ) from e
 
 from lionweb.model.node import Node
 
