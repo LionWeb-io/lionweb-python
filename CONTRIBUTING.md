@@ -49,7 +49,8 @@ Generated code (`src/lionweb/serialization/proto`) is excluded from every check.
 
 ## Changelog
 
-Do not edit `CHANGELOG.md`. Add a fragment `changelog.d/<key>.md`, see `changelog.d/README.md`.
+Add your entries to the `## Unreleased` section of `CHANGELOG.md`, under the subsections `### Added`,
+`### Changed`, `### Fixed` and `### Removed`.
 
 ## Workflows
 
