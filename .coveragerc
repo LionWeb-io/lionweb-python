@@ -6,7 +6,7 @@ source =
 
 [report]
 # Overall threshold; the coverage workflow reads it from here. Raise it as coverage grows.
-fail_under = 1
+fail_under = 66
 show_missing = True
 skip_covered = False
 exclude_lines =
