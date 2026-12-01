@@ -4,7 +4,6 @@ on:
   push:
     branches: [ main ]
   pull_request:
-    branches: [ main ]
 
 permissions:
   contents: read
@@ -13,8 +12,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      OVERALL_COVERAGE_FAIL_UNDER: "60"
-      DIFF_COVER_FAIL_UNDER: "50"
+      DIFF_COVER_FAIL_UNDER: "80"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,7 +29,7 @@ jobs:
         run: make test-setup
 
       - name: Run unit tests with coverage
-        run: make coverage COVERAGE_ARGS="--fail-under=${OVERALL_COVERAGE_FAIL_UNDER}"
+        run: make coverage
 
       - name: Generate coverage XML
         run: uv run --locked -- coverage xml -o coverage.xml

@@ -5,6 +5,8 @@ source =
     src
 
 [report]
+# Overall threshold; the coverage workflow reads it from here. Raise it as coverage grows.
+fail_under = 66
 show_missing = True
 skip_covered = False
 exclude_lines =
@@ -15,6 +17,7 @@ exclude_lines =
 omit =
     tests/*
     **/__init__.py
+    src/lionweb/serialization/proto/*
 
 [html]
 directory = htmlcov

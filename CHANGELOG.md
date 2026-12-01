@@ -13,6 +13,8 @@ All notable changes to this project will be documented in this file.
 - Ruff configuration moved to `ruff.toml`.
 - CI: tests run on pull requests and on pushes to `main` (`ci.yml`), quality checks run in
   `quality.yml`, workflows have least-privilege permissions and pinned actions.
+- Coverage: the overall threshold now lives in `.coveragerc` (`fail_under`), branch coverage is
+  measured, generated protobuf code is omitted, and changed lines need 80% coverage.
 
 ## 0.4.6
 
