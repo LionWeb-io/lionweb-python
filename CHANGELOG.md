@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+- `make deptry` checks that imports and declared dependencies agree.
+- Optional extra `notebook` (`pip install "lionweb[notebook]"`) that installs IPython.
+
 ### Changed
 
 - Development tools are declared in the `dev` dependency group of `pyproject.toml` and locked in
@@ -13,6 +18,8 @@ All notable changes to this project will be documented in this file.
 - Ruff configuration moved to `ruff.toml`.
 - CI: tests run on pull requests and on pushes to `main` (`ci.yml`), quality checks run in
   `quality.yml`, workflows have least-privilege permissions and pinned actions.
+- `lionweb.presentation` raises an `ImportError` explaining how to install IPython when it is
+  missing. `import lionweb` does not need IPython.
 
 ## 0.4.6
 
