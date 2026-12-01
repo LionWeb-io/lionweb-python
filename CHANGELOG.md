@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+- `make pip-audit` audits the locked runtime and development dependencies for known
+  vulnerabilities; it also runs in the weekly scheduled quality workflow.
+
 ### Changed
 
 - Development tools are declared in the `dev` dependency group of `pyproject.toml` and locked in
