@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+- Architecture test (`tests/architecture/test_architecture.py`, run by `make test`) that checks
+  the dependencies between packages against an allow-list, plus layering rules.
+
 ### Changed
 
 - Development tools are declared in the `dev` dependency group of `pyproject.toml` and locked in
