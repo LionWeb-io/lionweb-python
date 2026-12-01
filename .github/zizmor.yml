@@ -1,0 +1,3 @@
+# Configuration of zizmor (https://docs.zizmor.sh/configuration/).
+# Accepted findings are listed here, each with a justification. None at the moment.
+rules: {}
