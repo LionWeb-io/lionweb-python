@@ -13,6 +13,8 @@ All notable changes to this project will be documented in this file.
 - Ruff configuration moved to `ruff.toml`.
 - CI: tests run on pull requests and on pushes to `main` (`ci.yml`), quality checks run in
   `quality.yml`, workflows have least-privilege permissions and pinned actions.
+- mypy runs with `strict = true` and `warn_unreachable = true` for Python 3.11. Existing errors are
+  exempted per lane in `pyproject.toml` and removed lane by lane.
 
 ## 0.4.6
 
