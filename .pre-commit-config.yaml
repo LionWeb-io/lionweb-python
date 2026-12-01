@@ -1,0 +1,38 @@
+# Hooks use the tools locked in uv.lock (language: system), so versions are not duplicated here.
+# The only remote repo is pre-commit-hooks, pinned by commit SHA.
+# Install:  uv run --locked pre-commit install --hook-type pre-commit --hook-type pre-push
+# Run:      make pre-commit
+# Generated code and test resources and fixtures are excluded.
+exclude: ^(src/lionweb/serialization/proto/|tests/resources/|tests/language/)
+default_install_hook_types: [pre-commit, pre-push]
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --locked -- ruff format
+        language: system
+        types: [python]
+        files: ^(src|tests)/
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --locked -- ruff check --fix
+        language: system
+        types: [python]
+        files: ^(src|tests)/
+      - id: typecheck
+        name: make typecheck
+        entry: make typecheck
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
