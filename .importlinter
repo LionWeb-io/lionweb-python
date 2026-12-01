@@ -1,0 +1,85 @@
+# import-linter contracts: the intended architecture. Run with `make import-linter`.
+# The complete list of tolerated package dependencies is in tests/architecture/test_architecture.py.
+# To fix a failure, remove the import. Add an `ignore_imports` entry only with a comment saying why.
+
+[importlinter]
+root_package = lionweb
+include_external_packages = True
+
+[importlinter:contract:applications-are-independent]
+name = client, generation and presentation do not import each other
+type = independence
+modules =
+    lionweb.client
+    lionweb.generation
+    lionweb.presentation
+
+[importlinter:contract:serialization-data-is-plain-data]
+name = serialization.data imports no other lionweb package
+type = forbidden
+source_modules =
+    lionweb.serialization.data
+forbidden_modules =
+    lionweb.language
+    lionweb.model
+    lionweb.self
+    lionweb.utils
+    lionweb.api
+
+[importlinter:contract:serialization-is-on-top]
+name = the model and its support packages do not import serialization
+type = forbidden
+source_modules =
+    lionweb.model
+    lionweb.language
+    lionweb.self
+    lionweb.api
+    lionweb.utils
+forbidden_modules =
+    lionweb.serialization
+# language.classifier uses MetaPointer, a plain data class of serialization.data.
+ignore_imports =
+    lionweb.language.classifier -> lionweb.serialization.data.metapointer
+
+[importlinter:contract:applications-are-on-top]
+name = no package imports client, generation or presentation
+type = forbidden
+source_modules =
+    lionweb.api
+    lionweb.language
+    lionweb.model
+    lionweb.self
+    lionweb.serialization
+    lionweb.utils
+forbidden_modules =
+    lionweb.client
+    lionweb.generation
+    lionweb.presentation
+
+[importlinter:contract:api-uses-only-the-model]
+name = api does not import language, self, serialization or utils
+type = forbidden
+# Direct imports only: api imports model, and model reaches language, self and utils (the
+# metamodel and the node model are mutually dependent), so every indirect path exists.
+allow_indirect_imports = True
+source_modules =
+    lionweb.api
+forbidden_modules =
+    lionweb.language
+    lionweb.self
+    lionweb.serialization
+    lionweb.utils
+
+[importlinter:contract:no-test-libraries]
+name = production code does not import test libraries
+type = forbidden
+source_modules =
+    lionweb
+forbidden_modules =
+    unittest
+    pytest
+    hypothesis
+    testcontainers
+# Generated code: not checked.
+ignore_imports =
+    lionweb.serialization.proto.** -> **
