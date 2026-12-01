@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+- Dependabot configuration: weekly updates of the `uv` dependencies (development tools grouped)
+  and of the GitHub Actions (grouped).
+
 ### Changed
 
 - Development tools are declared in the `dev` dependency group of `pyproject.toml` and locked in
