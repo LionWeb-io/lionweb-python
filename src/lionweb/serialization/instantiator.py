@@ -142,39 +142,39 @@ class Instantiator:
 
         self.custom_deserializers.update(
             {
-                LionCore.get_language(lion_web_version).id: lambda c, s, d, p: Language(
+                LionCore.get_language(lion_web_version).id: lambda c, s, _d, p: Language(
                     lion_web_version=lion_web_version
                 ).set_id(s.id),
-                LionCore.get_concept(lion_web_version).id: lambda c, s, d, p: Concept(
+                LionCore.get_concept(lion_web_version).id: lambda c, s, _d, p: Concept(
                     lion_web_version=lion_web_version
                 ).set_id(s.id),
-                LionCore.get_interface(lion_web_version).id: lambda c, s, d, p: Interface(
+                LionCore.get_interface(lion_web_version).id: lambda c, s, _d, p: Interface(
                     lion_web_version=lion_web_version
                 ).set_id(s.id),
-                LionCore.get_property(lion_web_version).id: lambda c, s, d, p: Property(
+                LionCore.get_property(lion_web_version).id: lambda c, s, _d, p: Property(
                     lion_web_version=lion_web_version, id=s.id
                 ),
-                LionCore.get_reference(lion_web_version).id: lambda c, s, d, p: Reference(
+                LionCore.get_reference(lion_web_version).id: lambda c, s, _d, p: Reference(
                     lion_web_version=lion_web_version, id=s.id
                 ),
-                LionCore.get_containment(lion_web_version).id: lambda c, s, d, p: Containment(
+                LionCore.get_containment(lion_web_version).id: lambda c, s, _d, p: Containment(
                     lion_web_version=lion_web_version, id=s.id
                 ),
-                LionCore.get_primitive_type(lion_web_version).id: lambda c, s, d, p: PrimitiveType(
+                LionCore.get_primitive_type(lion_web_version).id: lambda c, s, _d, p: PrimitiveType(
                     lion_web_version=lion_web_version, id=s.id
                 ),
-                LionCore.get_enumeration(lion_web_version).id: lambda c, s, d, p: Enumeration(
+                LionCore.get_enumeration(lion_web_version).id: lambda c, s, _d, p: Enumeration(
                     lion_web_version=lion_web_version
                 ).set_id(s.id),
-                LionCore.get_enumeration_literal(lion_web_version).id: lambda c, s, d, p: (
+                LionCore.get_enumeration_literal(lion_web_version).id: lambda c, s, _d, p: (
                     EnumerationLiteral(lion_web_version=lion_web_version).set_id(s.id)
                 ),
-                LionCore.get_annotation(lion_web_version).id: lambda c, s, d, p: Annotation(
+                LionCore.get_annotation(lion_web_version).id: lambda c, s, _d, p: Annotation(
                     lion_web_version=lion_web_version
                 ).set_id(s.id),
-                LionCore.get_structured_data_type().id: lambda c, s, d, p: StructuredDataType(
+                LionCore.get_structured_data_type().id: lambda c, s, _d, p: StructuredDataType(
                     id=s.id
                 ),
-                LionCore.get_field().id: lambda c, s, d, p: Field(id=s.id),
+                LionCore.get_field().id: lambda c, s, _d, p: Field(id=s.id),
             }
         )

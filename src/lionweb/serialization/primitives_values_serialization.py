@@ -188,7 +188,7 @@ class PrimitiveValuesSerialization:
 
     @staticmethod
     def deserializer_for(enum_class: type[Enum], enumeration):
-        def deserializer(serialized_value: str, required: bool):
+        def deserializer(serialized_value: str, _required: bool):
             for literal in enumeration.literals:
                 if literal.key == serialized_value:
                     return enum_class[literal.name]

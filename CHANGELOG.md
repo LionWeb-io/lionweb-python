@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+- Dead code check with vulture (`make vulture`, part of `make quality`); false positives are
+  listed in `vulture_whitelist.py`.
+
 ### Changed
 
 - Development tools are declared in the `dev` dependency group of `pyproject.toml` and locked in
