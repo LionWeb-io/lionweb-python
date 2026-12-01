@@ -1,5 +1,5 @@
 #!/bin/bash
-# Publishes a new release to PyPI. See "Release process" in README.md.
+# Bumps the version and pushes the tag; CI builds and publishes to PyPI. See "Release process" in README.md.
 # Usage: ./release.sh [patch|minor|major]   (default: patch)
 
 set -euo pipefail
@@ -23,16 +23,10 @@ if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
 fi
 
 # Bump version: commits and creates the vX.Y.Z tag
-bump2version "$PART"
+uv run bump2version "$PART"
 VERSION=$(sed -n 's/^current_version = //p' .bumpversion.cfg)
 
-# Build the package
-rm -Rf dist
-python -m build
-twine check dist/*
-
-# Push the bump commit and the tag
+# Push the bump commit and the tag. The tag triggers .github/workflows/release.yml, which
+# builds, publishes to PyPI (Trusted Publishing) and creates the GitHub release.
 git push origin main "v$VERSION"
-
-# Upload to PyPI
-twine upload --config-file ~/.pypirc --non-interactive dist/*
+echo "Pushed v$VERSION. Follow the Release workflow in the Actions tab; the publish job waits for approval."
