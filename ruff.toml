@@ -1,9 +1,67 @@
 line-length = 100
 
 [lint]
-select = ["E", "F", "W", "I", "UP"]
-ignore = ["E501"]
+select = [
+    "E", "F", "W", "I", "UP",
+    "B", "BLE", "C4", "C90", "PL", "SIM", "RET", "PIE", "PERF", "FURB", "TRY", "S", "ARG",
+    "ERA", "RUF", "N", "A", "T20", "LOG", "G", "DTZ", "PTH", "ISC", "TC", "FBT",
+]
+# `PT` (pytest style) is not selected: the tests use unittest.
+ignore = [
+    "E501",    # line length is decided by the formatter
+    "TRY003",  # long messages in exception calls: message style, not a defect
+    "TC006",   # quotes in typing.cast: style
+    "TRY004",  # the fix changes the exception type, which is a behaviour change
+    "PLC0415", # imports inside functions: handled by the plc0415-* issues (#33, #34)
+]
+
+[lint.mccabe]
+max-complexity = 16  # C901: current maximum, lowered in #44
+
+[lint.pylint]
+max-returns = 6  # PLR0911: current maximum (equals the default), lowered in #44
+max-branches = 15  # PLR0912: current maximum, lowered in #44
+max-args = 8  # PLR0913: current maximum, lowered in #44
+max-statements = 104  # PLR0915: current maximum, lowered in #44
+
+[lint.flake8-builtins]
+# parameters named `id` and `type` are part of the public API
+ignorelist = ["id", "type"]
+
+[lint.flake8-type-checking]
+runtime-evaluated-base-classes = ["pydantic.BaseModel"]
 
 [lint.per-file-ignores]
-"tests/**" = ["F401"]
-"src/lionweb/serialization/proto/**" = ["E", "F", "W", "I", "UP"]
+"tests/**" = ["F401", "S101", "PLR2004", "ARG", "FBT", "T20", "N802", "N803", "N806"]
+# generated code
+"src/lionweb/serialization/proto/**" = ["ALL"]
+# renaming the module would be breaking
+"src/lionweb/generation/ASTBuilder.py" = ["N999"]
+
+# [lane:leaves]
+"src/lionweb/api/**" = ["N818"]
+"src/lionweb/client/**" = ["B008", "PLR2004", "RET504", "RET505", "RUF012", "RUF022", "S113", "T201"]
+"src/lionweb/presentation/**" = ["A001", "RET504", "S324"]
+"src/lionweb/self/**" = ["B008", "RUF012"]
+"src/lionweb/serialization/data/**" = ["ARG002", "SIM102"]
+"src/lionweb/utils/__init__.py" = ["RUF022"]
+"src/lionweb/utils/invalid_name.py" = ["N818"]
+
+# [lane:model]
+"src/lionweb/model/**" = ["A001", "A002", "ARG002", "B007", "B905", "FBT001", "FBT003", "N818", "PERF102", "PIE790", "PLR1704", "PLR5501", "PLW0211", "PLW1641", "RET505", "RET506", "RUF022", "S101", "SIM114", "TC001"]
+
+# [lane:language]
+"src/lionweb/language/**" = ["A001", "B008", "BLE001", "FBT001", "FBT002", "PIE790", "RET504", "RET505", "RUF012", "RUF022", "TC001"]
+
+# [lane:serialization]
+"src/lionweb/serialization/*.py" = ["A001", "ARG001", "ARG004", "ARG005", "B008", "B904", "C408", "C416", "FBT001", "FBT002", "FBT003", "N818", "PERF401", "PLC0206", "PLW0108", "PTH123", "RET505", "RET506", "RUF003", "RUF022", "SIM113", "TC001", "TC003", "TC004", "TRY300", "TRY301"]
+
+# [lane:generation-validation]
+"src/lionweb/generation/**" = ["ARG002", "B006", "ERA001", "FBT001", "PERF401", "PLC0207", "PLR1714", "PTH123", "RET504", "RET505", "RUF005", "RUF022", "SIM102", "TC003"]
+"src/lionweb/utils/language_validator.py" = ["B007", "FBT001", "FBT003", "SIM102"]
+"src/lionweb/utils/model_comparator.py" = ["A001", "ARG002", "B905", "PLR5501"]
+"src/lionweb/utils/validation_result.py" = ["FBT001"]
+"src/lionweb/validation/**" = ["A001", "ARG002", "B007", "B905", "FBT001", "FBT003", "PLR5501", "SIM102"]
+
+# [lane:tests]
+"tests/**/*.py" = ["A001", "A002", "B017", "C405", "C416", "ERA001", "FURB188", "N805", "N999", "PLW0108", "PLW1510", "PTH100", "PTH118", "PTH120", "PTH123", "RET504", "RET505", "RUF012", "RUF013", "S105", "S113", "S311", "S603", "SIM115", "TC001"]

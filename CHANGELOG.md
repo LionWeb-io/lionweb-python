@@ -13,6 +13,9 @@ All notable changes to this project will be documented in this file.
 - Ruff configuration moved to `ruff.toml`.
 - CI: tests run on pull requests and on pushes to `main` (`ci.yml`), quality checks run in
   `quality.yml`, workflows have least-privilege permissions and pinned actions.
+- Ruff checks an extended rule set (`B`, `BLE`, `C4`, `C90`, `PL`, `SIM`, `RET`, `PIE`, `PERF`,
+  `FURB`, `TRY`, `S`, `ARG`, `ERA`, `RUF`, `N`, `A`, `T20`, `LOG`, `G`, `DTZ`, `PTH`, `ISC`, `TC`,
+  `FBT`). Existing findings are recorded per lane in `ruff.toml` and removed lane by lane.
 
 ## 0.4.6
 
