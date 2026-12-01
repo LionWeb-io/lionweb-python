@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+- `make import-linter` checks the intended dependencies between packages with import-linter
+  (`.importlinter`); it is part of `make quality`.
+
 ### Changed
 
 - Development tools are declared in the `dev` dependency group of `pyproject.toml` and locked in
