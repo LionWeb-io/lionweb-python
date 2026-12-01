@@ -60,6 +60,38 @@ dev = [
 ]
 
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.11"
 mypy_path = "src"
 namespace_packages = true
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+# generated code
+module = ["lionweb.serialization.proto.*"]
+ignore_errors = true
+
+# [lane:leaves]
+[[tool.mypy.overrides]]
+module = ["lionweb", "lionweb.autoresolve", "lionweb.lionweb_version", "lionweb.api.*", "lionweb.self.*", "lionweb.serialization.data.*", "lionweb.utils", "lionweb.utils.id_utils", "lionweb.utils.invalid_name", "lionweb.utils.naming", "lionweb.presentation.*", "lionweb.client.*"]
+disable_error_code = ["no-any-return", "no-untyped-call", "no-untyped-def", "redundant-cast", "type-arg", "unreachable"]
+
+# [lane:model]
+[[tool.mypy.overrides]]
+module = ["lionweb.model.*"]
+disable_error_code = ["attr-defined", "misc", "no-any-return", "no-untyped-call", "no-untyped-def", "override", "redundant-cast", "type-arg", "unreachable"]
+
+# [lane:language]
+[[tool.mypy.overrides]]
+module = ["lionweb.language.*"]
+disable_error_code = ["attr-defined", "no-any-return", "no-untyped-def", "type-arg", "unreachable"]
+
+# [lane:serialization]
+[[tool.mypy.overrides]]
+module = ["lionweb.serialization", "lionweb.serialization.abstract_serialization", "lionweb.serialization.archive", "lionweb.serialization.classifier_resolver", "lionweb.serialization.deserialization_exception", "lionweb.serialization.deserialization_status", "lionweb.serialization.instantiator", "lionweb.serialization.json_serialization", "lionweb.serialization.json_utils", "lionweb.serialization.low_level_json_serialization", "lionweb.serialization.map_based_resolver", "lionweb.serialization.node_populator", "lionweb.serialization.primitives_values_serialization", "lionweb.serialization.protobuf_serialization", "lionweb.serialization.serialization_provider", "lionweb.serialization.serialization_utils", "lionweb.serialization.serialized_json_comparison_utils", "lionweb.serialization.unavailable_node_policy"]
+disable_error_code = ["attr-defined", "no-any-return", "no-untyped-call", "no-untyped-def", "redundant-cast", "type-arg", "unreachable", "var-annotated"]
+
+# [lane:generation-validation]
+[[tool.mypy.overrides]]
+module = ["lionweb.generation.*", "lionweb.validation.*", "lionweb.utils.issue", "lionweb.utils.issue_severity", "lionweb.utils.language_comparator", "lionweb.utils.language_validator", "lionweb.utils.model_comparator", "lionweb.utils.node_navigation", "lionweb.utils.node_tree_validator", "lionweb.utils.validation_result", "lionweb.utils.validator"]
+disable_error_code = ["attr-defined", "no-any-return", "no-untyped-call", "no-untyped-def", "redundant-cast", "type-arg"]
