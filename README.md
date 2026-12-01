@@ -12,11 +12,7 @@ We support Python 3.11 to 3.14
 
 ## Development
 
-Install the package and its dependencies in editable mode:
-
-```
-pip install -e ".[dev]" ruff mypy mypy-protobuf types-requests
-```
+Install [uv](https://docs.astral.sh/uv/) and run `uv sync`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Common tasks
 
@@ -24,7 +20,7 @@ All common tasks are available via `make`:
 
 | Command | Description |
 |---|---|
-| `make check` | Run all checks (format, lint, typecheck, tests) |
+| `make check` | Run all quality checks (`make quality`) and the tests |
 | `make test-setup` | Build the Docker image required for integration tests (run once) |
 | `make test` | Run the test suite |
 | `make coverage` | Run tests with coverage and generate an HTML report under `htmlcov/` |

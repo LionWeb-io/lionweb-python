@@ -1,0 +1,22 @@
+name: Setup
+description: Install uv and the locked dependencies (including the dev group)
+
+inputs:
+  python-version:
+    description: Python version to use
+    required: false
+    default: "3.13"
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      with:
+        version: "0.13.10"
+        python-version: ${{ inputs.python-version }}
+        enable-cache: true
+        cache-dependency-glob: uv.lock
+    - name: Install locked dependencies
+      shell: bash
+      run: uv sync --locked

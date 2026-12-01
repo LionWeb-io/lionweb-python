@@ -1,0 +1,75 @@
+name: Quality
+
+# The jobs are generated from `make quality-targets`: a make/<tool>.mk file that appends its
+# target to QUALITY_TARGETS adds a job here without editing this file.
+# Branch protection requires only the `quality-gate` job.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  targets:
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.list.outputs.targets }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: list
+        name: List quality targets
+        run: echo "targets=$(make -s quality-targets)" >> "$GITHUB_OUTPUT"
+
+  check:
+    name: check (${{ matrix.target }})
+    needs: targets
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.targets.outputs.targets) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and dependencies
+        uses: ./.github/actions/setup
+        with:
+          python-version: "3.13"
+
+      - name: Run make target
+        env:
+          TARGET: ${{ matrix.target }}
+        run: make "$TARGET"
+
+  quality-gate:
+    if: always()
+    needs: [targets, check]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless all quality jobs succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for r in $RESULTS; do
+            if [ "$r" != "success" ]; then
+              echo "A quality job did not succeed"
+              exit 1
+            fi
+          done
