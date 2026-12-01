@@ -13,6 +13,8 @@ All notable changes to this project will be documented in this file.
 - Ruff configuration moved to `ruff.toml`.
 - CI: tests run on pull requests and on pushes to `main` (`ci.yml`), quality checks run in
   `quality.yml`, workflows have least-privilege permissions and pinned actions.
+- Releases are built and published from CI with PyPI Trusted Publishing and PEP 740
+  attestations. `release.sh` only bumps the version and pushes the commit and the tag.
 
 ## 0.4.6
 

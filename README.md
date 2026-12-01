@@ -40,19 +40,30 @@ python -m build
 
 ## Release process
 
-Releases are published to PyPI from a local machine with `release.sh`.
+Releases are built and published to PyPI by CI (`.github/workflows/release.yml`) with
+[Trusted Publishing](https://docs.pypi.org/trusted-publishers/): there is no PyPI token, and
+every file is uploaded with [PEP 740](https://peps.python.org/pep-0740/) attestations that
+tie it to the tagged commit.
 
-1. Install the release tools: `pip install bump2version build twine`, and configure
-   your PyPI credentials in `~/.pypirc`.
-2. On `main`, move the entries of the upcoming version into their section in
-   `CHANGELOG.md`, commit and push.
-3. Run `./release.sh` (or `./release.sh minor` / `./release.sh major`).
+1. Make sure the entries of the release are in the `## Unreleased` section of `CHANGELOG.md`
+   on `main`.
+2. Run `./release.sh` (or `./release.sh minor` / `./release.sh major`).
+3. Approve the `publish` job of the Release workflow (environment `pypi`).
 
-The script checks that you are on a clean `main` in sync with `origin/main`, then:
+The script checks that you are on a clean `main` in sync with `origin/main` and that
+`CHANGELOG.md` has a non-empty `## Unreleased` section, then:
 
 * bumps the version in `src/lionweb/__init__.py` (the only place it is written;
-  `pyproject.toml` reads it from there) and in `.bumpversion.cfg`, committing the
-  change and creating the `vX.Y.Z` tag
-* builds the sdist and wheel into `dist/`
+  `pyproject.toml` reads it from there) and in `.bumpversion.cfg`, and renaming the `## Unreleased` heading of `CHANGELOG.md` to
+  `## X.Y.Z`, committing the change and creating the `vX.Y.Z` tag
 * pushes `main` and the tag
-* uploads the package to PyPI
+
+The tag starts the workflow, which:
+
+* `build`: checks that the tag equals `lionweb.__version__`, builds the sdist and wheel,
+  runs `twine check` and uploads `dist/` as an artifact
+* `publish`: downloads the artifact and publishes it to PyPI (the only job with
+  `id-token: write`)
+* `github-release`: creates the GitHub release with the files and the changelog section
+
+Running the workflow manually (`workflow_dispatch`) only runs `build`.
