@@ -21,6 +21,11 @@ def _run(code: str) -> subprocess.CompletedProcess:
 
 
 class OptionalIPythonTest(unittest.TestCase):
+    def test_presentation_imports_with_ipython(self):
+        import lionweb.presentation.show_nodes as show_nodes
+
+        self.assertTrue(callable(show_nodes.display))
+
     def test_lionweb_imports_without_ipython(self):
         result = _run("import lionweb, lionweb.model, lionweb.serialization")
         self.assertEqual(0, result.returncode, result.stderr)
