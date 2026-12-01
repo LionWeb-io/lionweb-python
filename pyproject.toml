@@ -31,6 +31,9 @@ dependencies = [
     "astor"
 ]
 
+[project.optional-dependencies]
+notebook = ["ipython"]
+
 [project.scripts]
 lionweb-gen = "lionweb.generation.generator:main"
 
@@ -63,3 +66,17 @@ dev = [
 python_version = "3.13"
 mypy_path = "src"
 namespace_packages = true
+
+[tool.deptry]
+# Generated protobuf code is not checked.
+extend_exclude = ["src/lionweb/serialization/proto"]
+
+[tool.deptry.package_module_name_map]
+protobuf = "google"
+ipython = "IPython"
+
+[tool.deptry.per_rule_ignores]
+# protobuf is imported only by the generated code in lionweb.serialization.proto, which is excluded.
+# typing_extensions is declared but not imported by lionweb; its lower bound is handled by the
+# dependency-bounds work (issue 36), which decides whether to keep it.
+DEP002 = ["protobuf", "typing_extensions"]
