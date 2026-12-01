@@ -45,16 +45,17 @@ Releases are built and published to PyPI by CI (`.github/workflows/release.yml`)
 every file is uploaded with [PEP 740](https://peps.python.org/pep-0740/) attestations that
 tie it to the tagged commit.
 
-1. On `main`, move the entries of the upcoming version into their section in
-   `CHANGELOG.md`, commit and push.
+1. Make sure the entries of the release are in the `## Unreleased` section of `CHANGELOG.md`
+   on `main`.
 2. Run `./release.sh` (or `./release.sh minor` / `./release.sh major`).
 3. Approve the `publish` job of the Release workflow (environment `pypi`).
 
-The script checks that you are on a clean `main` in sync with `origin/main`, then:
+The script checks that you are on a clean `main` in sync with `origin/main` and that
+`CHANGELOG.md` has a non-empty `## Unreleased` section, then:
 
 * bumps the version in `src/lionweb/__init__.py` (the only place it is written;
-  `pyproject.toml` reads it from there) and in `.bumpversion.cfg`, committing the
-  change and creating the `vX.Y.Z` tag
+  `pyproject.toml` reads it from there) and in `.bumpversion.cfg`, and renaming the `## Unreleased` heading of `CHANGELOG.md` to
+  `## X.Y.Z`, committing the change and creating the `vX.Y.Z` tag
 * pushes `main` and the tag
 
 The tag starts the workflow, which:
