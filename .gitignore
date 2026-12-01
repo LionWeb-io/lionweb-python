@@ -8,3 +8,6 @@ build
 dist
 gen
 .coverage
+.venv
+htmlcov
+coverage.xml

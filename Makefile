@@ -1,33 +1,36 @@
-.PHONY: lint lint-fix format format-check typecheck test test-setup coverage protobuf check
+# Tools run through uv so that every contributor and CI use the versions in uv.lock.
+# In an already activated environment: make RUN= <target>
+RUN ?= uv run --locked --
 
-lint:
-	ruff check src/ tests/
+.PHONY: test test-setup coverage protobuf check quality quality-targets
 
-lint-fix:
-	ruff check --fix src/ tests/
+comma := ,
+space := $(subst ,, )
 
-format:
-	ruff format src/ tests/
+# Each make/<tool>.mk appends its target(s) to QUALITY_TARGETS. CI builds its job matrix from
+# this list (see .github/workflows/quality.yml), so a new file there creates a new CI job.
+QUALITY_TARGETS :=
+include $(wildcard make/*.mk)
 
-format-check:
-	ruff format --check src/ tests/
+quality: $(QUALITY_TARGETS)
 
-typecheck:
-	mypy src/
+# Prints the quality targets as a JSON array (used by CI)
+quality-targets:
+	@printf '[%s]\n' '$(subst $(space),$(comma),$(patsubst %,"%",$(QUALITY_TARGETS)))'
 
 test-setup:
 	docker build -t model_repo_for_lwpython_tests -f tests/docker/Dockerfile tests/docker
 
 test:
-	PYTHONPATH=src python -m unittest discover tests
+	PYTHONPATH=src $(RUN) python -m unittest discover tests
 
 coverage:
-	coverage run --rcfile=.coveragerc --source=src -m unittest discover tests
-	coverage report -m $(COVERAGE_ARGS)
-	coverage html
+	$(RUN) coverage run --rcfile=.coveragerc --source=src -m unittest discover tests
+	$(RUN) coverage report -m $(COVERAGE_ARGS)
+	$(RUN) coverage html
 	@echo "HTML report: htmlcov/index.html"
 
 protobuf:
-	protoc --proto_path=./src --python_out=./src --mypy_out=./src -I . ./src/lionweb/serialization/proto/Chunk.proto
+	$(RUN) protoc --proto_path=./src --python_out=./src --mypy_out=./src -I . ./src/lionweb/serialization/proto/Chunk.proto
 
-check: format-check lint typecheck test
+check: quality test

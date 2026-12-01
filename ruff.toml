@@ -1,0 +1,9 @@
+line-length = 100
+
+[lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+"tests/**" = ["F401"]
+"src/lionweb/serialization/proto/**" = ["E", "F", "W", "I", "UP"]

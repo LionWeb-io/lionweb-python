@@ -17,18 +17,15 @@ jobs:
       DIFF_COVER_FAIL_UNDER: "50"
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0  # needed for diff-cover to compare against main
+          persist-credentials: false
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv and dependencies
+        uses: ./.github/actions/setup
         with:
           python-version: "3.12"
-          cache: "pip"
-
-      - name: Install dependencies
-        run: pip install -e ".[dev]" ruff==0.9.6 mypy==1.15.0 mypy-protobuf==3.6.0 types-requests
 
       - name: Prepare for tests
         run: make test-setup
@@ -37,14 +34,14 @@ jobs:
         run: make coverage COVERAGE_ARGS="--fail-under=${OVERALL_COVERAGE_FAIL_UNDER}"
 
       - name: Generate coverage XML
-        run: coverage xml -o coverage.xml
+        run: uv run --locked -- coverage xml -o coverage.xml
 
       - name: Diff coverage for PR changes
         if: ${{ github.event_name == 'pull_request' }}
         run: |
           git fetch origin main:refs/remotes/origin/main
 
-          diff-cover coverage.xml \
+          uv run --locked -- diff-cover coverage.xml \
             --compare-branch=origin/main \
             --fail-under="${DIFF_COVER_FAIL_UNDER}" \
             --html-report diffcov.html > diffcov.txt || RC=$?
@@ -63,7 +60,7 @@ jobs:
 
       - name: Upload HTML reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-reports
           path: |
