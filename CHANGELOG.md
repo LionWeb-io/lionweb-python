@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+- `.pre-commit-config.yaml` and `make pre-commit`: format, lint, whitespace and yaml/toml checks
+  on commit, `make typecheck` on push; the tools come from `uv.lock`.
+
 ### Changed
 
 - Development tools are declared in the `dev` dependency group of `pyproject.toml` and locked in
