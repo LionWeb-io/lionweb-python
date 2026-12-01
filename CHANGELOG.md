@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+- CodeQL analysis of the Python code and of the GitHub Actions workflows (`security-extended`
+  queries) on pull requests, pushes to `main` and weekly.
+
 ### Changed
 
 - Development tools are declared in the `dev` dependency group of `pyproject.toml` and locked in
