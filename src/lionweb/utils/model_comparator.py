@@ -277,6 +277,33 @@ class ModelComparator:
             if a.id != b.id:
                 comparison_result.mark_different_annotation(context, i)
 
+    def _compare_features(
+        self,
+        concept: Classifier,
+        node_a: ClassifierInstance,
+        node_b: ClassifierInstance,
+        comparison_result: ComparisonResult,
+        context: str,
+    ):
+        self._compare_properties(concept, node_a, node_b, comparison_result, context)
+        self._compare_references(concept, node_a, node_b, comparison_result, context)
+        self._compare_containments(concept, node_a, node_b, comparison_result, context)
+        self._compare_annotations(concept, node_a, node_b, comparison_result, context)
+
+    def _mark_different_concept(
+        self,
+        node_a: ClassifierInstance,
+        node_b: ClassifierInstance,
+        comparison_result: ComparisonResult,
+        context: str,
+    ):
+        comparison_result.mark_different_concept(
+            context,
+            cast(str, node_a.id),
+            cast(str, node_a.get_classifier().id),
+            cast(str, node_b.get_classifier().id),
+        )
+
     def _compare_nodes(
         self,
         node_a: Node,
@@ -291,17 +318,9 @@ class ModelComparator:
         else:
             if node_a.get_classifier().id == node_b.get_classifier().id:
                 concept = node_a.get_classifier()
-                self._compare_properties(concept, node_a, node_b, comparison_result, context)
-                self._compare_references(concept, node_a, node_b, comparison_result, context)
-                self._compare_containments(concept, node_a, node_b, comparison_result, context)
-                self._compare_annotations(concept, node_a, node_b, comparison_result, context)
+                self._compare_features(concept, node_a, node_b, comparison_result, context)
             else:
-                comparison_result.mark_different_concept(
-                    context,
-                    cast(str, node_a.id),
-                    cast(str, node_a.get_classifier().id),
-                    cast(str, node_b.get_classifier().id),
-                )
+                self._mark_different_concept(node_a, node_b, comparison_result, context)
 
     def _compare_annotation_instances(
         self,
@@ -322,14 +341,6 @@ class ModelComparator:
                         context, cast(str, node_a.id), cast(str, node_b.id)
                     )
 
-                self._compare_properties(concept, node_a, node_b, comparison_result, context)
-                self._compare_references(concept, node_a, node_b, comparison_result, context)
-                self._compare_containments(concept, node_a, node_b, comparison_result, context)
-                self._compare_annotations(concept, node_a, node_b, comparison_result, context)
+                self._compare_features(concept, node_a, node_b, comparison_result, context)
             else:
-                comparison_result.mark_different_concept(
-                    context,
-                    cast(str, node_a.id),
-                    cast(str, node_a.get_classifier().id),
-                    cast(str, node_b.get_classifier().id),
-                )
+                self._mark_different_concept(node_a, node_b, comparison_result, context)

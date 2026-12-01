@@ -18,29 +18,7 @@ class JsonSerialization(AbstractSerialization):
         super().__init__(lionweb_version=lionweb_version)
 
     def serialize_trees_to_json_element(self, roots: list[ClassifierInstance]) -> JsonElement:
-        from lionweb.model.impl.proxy_node import ProxyNode
-
-        nodes_ids: set[str] = set()
-        all_nodes: list[ClassifierInstance] = []
-
-        for root in roots:
-            classifier_instances: list[ClassifierInstance] = list()
-            ClassifierInstance.collect_self_and_descendants(root, True, classifier_instances)
-
-            for node in classifier_instances:
-                id = node.id
-                if not id:
-                    raise ValueError()
-                # We support serialization of incorrect nodes, so we allow nodes without an ID
-                if id is not None:
-                    if id not in nodes_ids:
-                        all_nodes.append(node)
-                        nodes_ids.add(id)
-                else:
-                    all_nodes.append(node)
-
-        # Filter out ProxyNode instances before serialization
-        filtered_nodes = [node for node in all_nodes if not isinstance(node, ProxyNode)]
+        filtered_nodes = self._collect_unique_nodes_without_proxies(roots)
         return self.serialize_nodes_to_json_element(filtered_nodes)
 
     def serialize_nodes_to_json_element(
