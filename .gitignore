@@ -11,3 +11,4 @@ gen
 .venv
 htmlcov
 coverage.xml
+.cache/

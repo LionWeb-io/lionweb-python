@@ -1,15 +1,15 @@
 from typing import TYPE_CHECKING, Generic, Optional, TypeVar, cast
 
-from lionweb.language.ikeyed import IKeyed
 from lionweb.language.namespace_provider import NamespaceProvider
 from lionweb.language.namespaced_entity import NamespacedEntity
+from lionweb.language.property_keyed import PropertyKeyed
 from lionweb.lionweb_version import LionWebVersion
 from lionweb.model.impl.m3node import M3Node
 
 T = TypeVar("T", bound="M3Node")
 
 
-class Feature(M3Node[T], NamespacedEntity, IKeyed[T], Generic[T]):
+class Feature(M3Node[T], NamespacedEntity, PropertyKeyed[T], Generic[T]):
     """Base class for the named, keyed members of a Classifier (properties and links)."""
 
     if TYPE_CHECKING:
@@ -77,21 +77,6 @@ class Feature(M3Node[T], NamespacedEntity, IKeyed[T], Generic[T]):
         if isinstance(parent, NamespaceProvider):
             return cast(Classifier, parent)
         raise ValueError("The parent is not a NamespaceProvider")
-
-    def get_key(self) -> str:
-        return cast(str, self.get_property_value(property="key"))
-
-    def set_key(self, key: str) -> T:
-        self.set_property_value(property="key", value=key)
-        return cast(T, self)
-
-    @property
-    def key(self):
-        return cast(str, self.get_property_value(property="key"))
-
-    @key.setter
-    def key(self, new_value):
-        self.set_property_value(property="key", value=new_value)
 
     def get_declaring_language(self) -> "Language":
         container = self.get_container()

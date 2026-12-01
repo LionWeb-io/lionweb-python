@@ -1,17 +1,17 @@
 from typing import Optional, TypeVar, cast
 
 from lionweb.language.debug_utils import DebugUtils
-from lionweb.language.ikeyed import IKeyed
 from lionweb.language.language import Language
 from lionweb.language.namespace_provider import NamespaceProvider
 from lionweb.language.namespaced_entity import NamespacedEntity
+from lionweb.language.property_keyed import PropertyKeyed
 from lionweb.lionweb_version import LionWebVersion
 from lionweb.model.impl.m3node import M3Node
 
 T = TypeVar("T", bound=M3Node)
 
 
-class LanguageEntity(M3Node[T], NamespacedEntity, IKeyed[T]):
+class LanguageEntity(M3Node[T], NamespacedEntity, PropertyKeyed[T]):
     """Base class for the top-level entities declared in a Language (classifiers, data types)."""
 
     def __init__(
@@ -71,21 +71,6 @@ class LanguageEntity(M3Node[T], NamespacedEntity, IKeyed[T]):
         if isinstance(parent, NamespaceProvider):
             return parent
         raise ValueError("The parent is not a NamespaceProvider")
-
-    def get_key(self) -> str:
-        return cast(str, self.get_property_value(property="key"))
-
-    def set_key(self, key: str) -> T:
-        self.set_property_value(property="key", value=key)
-        return cast(T, self)
-
-    @property
-    def key(self):
-        return cast(str, self.get_property_value(property="key"))
-
-    @key.setter
-    def key(self, new_value):
-        self.set_property_value(property="key", value=new_value)
 
     def __str__(self) -> str:
         return f"{super().__str__()}{{qualifiedName={DebugUtils.qualified_name(self)}}}"

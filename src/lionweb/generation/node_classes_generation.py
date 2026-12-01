@@ -273,7 +273,9 @@ class NodeClassesGenerator(BaseGenerator, ASTBuilder):
             returns=self.name(prop_type.strip('"')),
         )
 
-    def _generate_reference_getter(self, feature: Reference, prop_type: str):
+    def _generate_optional_link_getter(
+        self, feature: Feature, prop_type: str, getter_function: str
+    ):
         # Use string annotation for forward reference
         return make_function_def(
             name=feature.get_name(),
@@ -288,7 +290,7 @@ class NodeClassesGenerator(BaseGenerator, ASTBuilder):
                 self.assign(
                     "res",
                     self.call(
-                        "get_only_reference_value_by_reference_name",
+                        getter_function,
                         args=[self.name("self"), self.const(feature.get_name())],
                     ),
                 ),
@@ -310,6 +312,11 @@ class NodeClassesGenerator(BaseGenerator, ASTBuilder):
             ],
             decorator_list=[self.name("property")],
             returns=self.const(f'Optional["{prop_type}"]'),  # String annotation
+        )
+
+    def _generate_reference_getter(self, feature: Reference, prop_type: str):
+        return self._generate_optional_link_getter(
+            feature, prop_type, "get_only_reference_value_by_reference_name"
         )
 
     def _generate_reference_setter(self, feature: Reference, prop_type: str):
@@ -451,42 +458,8 @@ class NodeClassesGenerator(BaseGenerator, ASTBuilder):
         )
 
     def _generate_containment_getter(self, feature: Containment, prop_type: str):
-        # Use string annotation for forward reference
-        return make_function_def(
-            name=feature.get_name(),
-            args=ast.arguments(
-                posonlyargs=[],
-                args=[ast.arg(arg="self")],
-                kwonlyargs=[],
-                kw_defaults=[],
-                defaults=[],
-            ),
-            body=[
-                self.assign(
-                    "res",
-                    self.call(
-                        "get_only_child_by_containment_name",
-                        args=[self.name("self"), self.const(feature.get_name())],
-                    ),
-                ),
-                ast.If(
-                    test=self.name("res"),
-                    body=[
-                        ast.Return(
-                            self.call(
-                                "cast",
-                                args=[
-                                    self.const(prop_type),  # Use string for cast
-                                    self.attr("res", "referred"),
-                                ],
-                            )
-                        )
-                    ],
-                    orelse=[ast.Return(value=self.const(None))],
-                ),
-            ],
-            decorator_list=[self.name("property")],
-            returns=self.const(f'Optional["{prop_type}"]'),  # String annotation
+        return self._generate_optional_link_getter(
+            feature, prop_type, "get_only_child_by_containment_name"
         )
 
     def _generate_containment_setter(self, feature: Containment, prop_type: str):
